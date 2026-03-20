@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locaydo - سوق غزة الإلكتروني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH / LOADER -->
+<div id="splash" class="splash">
+    <div class="splash-content">
+        <div class="splash-logo">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="38" stroke="#fff" stroke-width="3" opacity="0.3"/>
+                <path d="M20 55 Q40 20 60 55" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="40" cy="32" r="8" fill="#fff"/>
+                <path d="M33 55 L40 42 L47 55" fill="#fff"/>
+            </svg>
+        </div>
+        <h1 class="splash-title">Locaydo</h1>
+        <p class="splash-sub">سوق غزة المحلي</p>
+        <div class="splash-loader"><div></div></div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo" onclick="showPage('home')">
+            <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+                <path d="M20 55 Q40 20 60 55" stroke="#2563eb" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <circle cx="40" cy="30" r="9" fill="#2563eb"/>
+                <path d="M33 55 L40 40 L47 55" fill="#2563eb"/>
+            </svg>
+            <span>Locaydo</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">الرئيسية</a>
+            <a href="#" onclick="showPage('categories')" class="nav-link" data-page="categories">الأقسام</a>
+            <a href="#" onclick="showPage('sellers')" class="nav-link" data-page="sellers">البائعون</a>
+            <a href="#" onclick="showPage('favorites')" class="nav-link auth-required" data-page="favorites">المفضلة</a>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-search-btn" onclick="toggleSearch()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+            </button>
+            <div id="guestActions" class="nav-auth">
+                <button class="btn btn-ghost" onclick="showPage('login')">دخول</button>
+                <button class="btn btn-primary" onclick="showPage('register')">إنشاء حساب</button>
+            </div>
+            <div id="userActions" class="nav-auth hidden">
+                <button class="btn btn-ghost" onclick="showPage('add-product')">+ إضافة منتج</button>
+                <div class="user-avatar" onclick="toggleUserMenu()">
+                    <span id="userInitial">م</span>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="showPage('profile')">👤 ملفي الشخصي</a>
+                        <a href="#" onclick="showPage('my-products')">📦 منتجاتي</a>
+                        <a href="#" onclick="showPage('favorites')">❤️ المفضلة</a>
+                        <hr>
+                        <a href="#" onclick="logout()" class="text-danger">🚪 تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    </div>
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+        <div class="search-container">
+            <input type="text" id="globalSearch" placeholder="ابحث عن منتج أو بائع..." oninput="handleSearch(this.value)">
+            <button onclick="performSearch()">بحث</button>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGES CONTAINER -->
+<main id="app">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="hero-badge">🇵🇸 سوقك المحلي في غزة</div>
+                <h1 class="hero-title">
+                    كل ما تحتاجه<br>
+                    <span class="hero-highlight">في مكان واحد</span>
+                </h1>
+                <p class="hero-desc">منصة تجارية محلية تجمع البائعين والمشترين في قطاع غزة. بيع واشترِ بأمان وسهولة.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('categories')">تسوّق الآن</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('register')">ابدأ البيع</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">منتج</span></div>
+                    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">بائع</span></div>
+                    <div class="stat"><span class="stat-num">8</span><span class="stat-label">أقسام</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="mock-header">Locaydo</div>
+                        <div class="mock-grid">
+                            <div class="mock-card" style="--c:#3b82f6">📱</div>
+                            <div class="mock-card" style="--c:#8b5cf6">👗</div>
+                            <div class="mock-card" style="--c:#f59e0b">🛋️</div>
+                            <div class="mock-card" style="--c:#10b981">🎨</div>
+                        </div>
+                        <div class="mock-product">
+                            <div class="mock-img">📱</div>
+                            <div class="mock-info">
+                                <div class="mock-name">iPhone 14</div>
+                                <div class="mock-price">₪ 2,500</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>الأقسام</h2>
+                    <a href="#" onclick="showPage('categories')" class="see-all">عرض الكل →</a>
+                </div>
+                <div class="categories-grid" id="homeCategoriesGrid">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Products -->
+        <section class="section bg-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>أحدث المنتجات</h2>
+                </div>
+                <div class="products-grid" id="latestProductsGrid">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section features-section">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>بائعون موثوقون</h3>
+                        <p>نظام تقييم يساعدك على اختيار البائع الأفضل بثقة</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h3>فلترة حسب الموقع</h3>
+                        <p>ابحث عن المنتجات القريبة منك في منطقتك بسهولة</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>تواصل مباشر</h3>
+                        <p>تواصل مع البائع مباشرة عبر واتساب</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🆓</div>
+                        <h3>مجاني للجميع</h3>
+                        <p>البيع والشراء مجاني بالكامل لجميع المستخدمين</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CATEGORIES PAGE -->
+    <div id="page-categories" class="page">
+        <div class="page-header">
+            <div class="container">
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h1>الأقسام</h1>
+                <p>تصفح جميع أقسام المنتجات</p>
+            </div>
+        </div>
+        <div class="container" style="padding:2rem 1rem">
+            <div class="categories-full-grid" id="categoriesFullGrid"></div>
+        </div>
+    </div>
+
+    <!-- CATEGORY PRODUCTS PAGE -->
+    <div id="page-category-products" class="page">
+        <div class="page-header" id="categoryHeader">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('categories')">← رجوع</button>
+                <h1 id="categoryTitle">إلكترونيات</h1>
+            </div>
+        </div>
+        <div class="container" style="padding:1.5rem 1rem">
+            <div class="filter-bar">
+                <input type="text" id="categorySearch" placeholder="ابحث في هذا القسم..." oninput="filterCategoryProducts(this.value)">
+                <select id="locationFilter" onchange="filterByLocation(this.value)">
+                    <option value="">جميع المناطق</option>
+                    <option>غزة</option>
+                    <option>خان يونس</option>
+                    <option>رفح</option>
+                    <option>دير البلح</option>
+                    <option>بيت لاهيا</option>
+                    <option>بيت حانون</option>
+                    <option>جباليا</option>
+                </select>
+            </div>
+            <div class="products-grid" id="categoryProductsGrid"></div>
+            <div id="categoryPagination" class="pagination"></div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product" class="page">
+        <div class="container" style="padding:2rem 1rem">
+            <button class="back-btn" onclick="goBack()">← رجوع</button>
+            <div class="product-detail" id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- SELLERS PAGE -->
+    <div id="page-sellers" class="page">
+        <div class="page-header">
+            <div class="container">
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h1>البائعون</h1>
+                <div class="seller-search-bar">
+                    <input type="text" id="sellerSearch" placeholder="ابحث عن بائع بالاسم..." oninput="searchSellers(this.value)">
+                </div>
+            </div>
+        </div>
+        <div class="container" style="padding:2rem 1rem">
+            <div class="sellers-grid" id="sellersGrid"></div>
+        </div>
+    </div>
+
+    <!-- SELLER PROFILE PAGE -->
+    <div id="page-seller-profile" class="page">
+        <div class="container" style="padding:2rem 1rem">
+            <button class="back-btn" onclick="goBack()">← رجوع</button>
+            <div id="sellerProfileContent"></div>
+        </div>
+    </div>
+
+    <!-- FAVORITES PAGE -->
+    <div id="page-favorites" class="page">
+        <div class="page-header">
+            <div class="container">
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h1>المفضلة</h1>
+            </div>
+        </div>
+        <div class="container" style="padding:2rem 1rem">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchFavTab('products')">المنتجات المفضلة</button>
+                <button class="tab-btn" onclick="switchFavTab('sellers')">البائعون المفضلون</button>
+            </div>
+            <div id="favProductsTab" class="tab-content active">
+                <div class="products-grid" id="favProductsGrid"></div>
+            </div>
+            <div id="favSellersTab" class="tab-content">
+                <div class="sellers-grid" id="favSellersGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+                        <path d="M20 55 Q40 20 60 55" stroke="#2563eb" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <circle cx="40" cy="30" r="9" fill="#2563eb"/>
+                        <path d="M33 55 L40 40 L47 55" fill="#2563eb"/>
+                    </svg>
+                    <span>Locaydo</span>
+                </div>
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h2>أهلاً بعودتك!</h2>
+                <p class="auth-sub">سجّل دخولك للمتابعة</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword')">👁</button>
+                        </div>
+                    </div>
+                    <div id="loginError" class="form-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="loginBtn">دخول</button>
+                </form>
+                <p class="auth-switch">ليس لديك حساب؟ <a href="#" onclick="showPage('register')">إنشاء حساب</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="page-register" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+                        <path d="M20 55 Q40 20 60 55" stroke="#2563eb" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <circle cx="40" cy="30" r="9" fill="#2563eb"/>
+                        <path d="M33 55 L40 40 L47 55" fill="#2563eb"/>
+                    </svg>
+                    <span>Locaydo</span>
+                </div>
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h2>إنشاء حساب جديد</h2>
+                <p class="auth-sub">انضم إلى سوق غزة الإلكتروني</p>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" id="regUsername" placeholder="اسم المستخدم" minlength="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="regEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="regPassword" placeholder="8 أحرف على الأقل" minlength="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <input type="password" id="regConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                    </div>
+                    <div id="registerError" class="form-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="registerBtn">إنشاء الحساب</button>
+                </form>
+                <p class="auth-switch">لديك حساب بالفعل؟ <a href="#" onclick="showPage('login')">دخول</a></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page">
+        <div class="container" style="padding:2rem 1rem">
+            <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+            <div id="profileContent"></div>
+        </div>
+    </div>
+
+    <!-- ADD PRODUCT PAGE -->
+    <div id="page-add-product" class="page">
+        <div class="container" style="padding:2rem 1rem; max-width:700px; margin:0 auto">
+            <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+            <h1>إضافة منتج جديد</h1>
+            <div id="sellerProfileAlert" class="hidden" style="text-align:center;padding:3rem 1rem">
+                <div style="font-size:4rem;margin-bottom:1rem">🏪</div>
+                <h2 style="margin-bottom:.5rem">أنشئ ملف البائع أولاً</h2>
+                <p style="color:#64748b;margin-bottom:1.5rem;max-width:400px;margin-left:auto;margin-right:auto">
+                    لنشر المنتجات تحتاج لإنشاء ملف بائع مرة واحدة فقط — بعدها تنشر منتجاتك بسهولة
+                </p>
+                <button class="btn btn-primary" style="font-size:1.1rem;padding:.875rem 2rem" onclick="showPage('create-seller-profile')">
+                    إنشاء ملف البائع ←
+                </button>
+            </div>
+            <form id="addProductForm" onsubmit="handleAddProduct(event)" class="product-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج *</label>
+                        <input type="text" id="prodName" required placeholder="مثال: iPhone 14 Pro">
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (₪) *</label>
+                        <input type="number" id="prodPrice" required min="0" placeholder="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الوصف *</label>
+                    <textarea id="prodDesc" required rows="4" placeholder="اكتب وصفاً تفصيلياً للمنتج..."></textarea>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>القسم *</label>
+                        <select id="prodCategory" required>
+                            <option value="">اختر القسم</option>
+                            <option value="ELECTRONICS">📱 إلكترونيات</option>
+                            <option value="CLOTHING">👗 ملابس وأحذية</option>
+                            <option value="FURNITURE">🛋️ أثاث ومنزل</option>
+                            <option value="REAL_ESTATE">🏠 عقارات</option>
+                            <option value="HANDICRAFTS">🎨 مشغولات يدوية</option>
+                            <option value="FOOD">🛒 طعام وبقالة</option>
+                            <option value="BOOKS">📚 كتب وتعليم</option>
+                            <option value="VEHICLES">🚗 مركبات</option>
+                            <option value="SERVICES">🔧 خدمات</option>
+                            <option value="DONATIONS">🤲 تبرعات</option>
+                            <option value="OTHER">📦 أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة *</label>
+                        <select id="prodCondition" required>
+                            <option value="">اختر الحالة</option>
+                            <option value="NEW">جديد</option>
+                            <option value="USED_LIKE_NEW">مستعمل كالجديد</option>
+                            <option value="USED_GOOD">مستعمل جيد</option>
+                            <option value="USED_ACCEPTABLE">مستعمل مقبول</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>طريقة الدفع *</label>
+                        <select id="prodPayment" required>
+                            <option value="">اختر طريقة الدفع</option>
+                            <option value="CASH">نقداً</option>
+                            <option value="BANK_TRANSFER">تحويل بنكي</option>
+                            <option value="BOTH">نقداً أو تحويل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الموقع *</label>
+                        <select id="prodLocation" required>
+                            <option value="">اختر المنطقة</option>
+                            <option>غزة</option>
+                            <option>خان يونس</option>
+                            <option>رفح</option>
+                            <option>دير البلح</option>
+                            <option>بيت لاهيا</option>
+                            <option>بيت حانون</option>
+                            <option>جباليا</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>صور المنتج *</label>
+                    <div class="image-upload-area" onclick="document.getElementById('prodImages').click()" style="cursor:pointer">
+                        <input type="file" id="prodImages" multiple accept="image/*" style="display:none" onchange="previewImages(this)">
+                        <div id="imagePreview" class="image-preview-grid">
+                            <div class="upload-placeholder">
+                                <span>📷</span>
+                                <p>انقر هنا لاختيار الصور<br><small>يمكن اختيار أكثر من صورة</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="addProductError" class="form-error hidden"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" onclick="showPage('home')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">نشر المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE SELLER PROFILE PAGE -->
+    <div id="page-create-seller-profile" class="page">
+        <div class="container" style="padding:2rem 1rem; max-width:600px; margin:0 auto">
+            <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+            <h1>إنشاء ملف البائع</h1>
+            <p class="page-sub">أكمل بياناتك لتبدأ البيع على Locaydo</p>
+            <form id="createSellerForm" onsubmit="handleCreateSellerProfile(event)" class="product-form">
+                <div class="seller-avatar-upload">
+                    <div style="position:relative;display:inline-block;margin:0 auto .75rem">
+                        <div class="avatar-circle" id="avatarPreview">👤</div>
+                        <button type="button" id="removeAvatarBtn"
+                                onclick="removeSellerAvatar()"
+                                style="display:none;position:absolute;top:-4px;left:-4px;width:22px;height:22px;
+                                       background:#ef4444;color:white;border:none;border-radius:50%;
+                                       cursor:pointer;font-size:12px;font-weight:bold;
+                                       align-items:center;justify-content:center;
+                                       box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2"
+                                title="إزالة الصورة">✕</button>
+                    </div>
+                    <div style="display:flex;gap:.5rem;justify-content:center">
+                        <button type="button" onclick="document.getElementById('sellerAvatar').click()"
+                                style="font-size:.85rem">📷 اختيار صورة</button>
+                        <span style="color:#94a3b8;font-size:.8rem;align-self:center">اختياري</span>
+                    </div>
+                    <input type="file" id="sellerAvatar" accept="image/*" style="display:none" onchange="previewAvatar(this)">
+                </div>
+                <div class="form-group">
+                    <label>الاسم الكامل / اسم المتجر *</label>
+                    <input type="text" id="sellerName" required placeholder="اسمك الكامل أو اسم متجرك">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <div style="display:flex;gap:.4rem;align-items:stretch">
+                        <select id="phonePrefix"
+                                style="width:78px;flex-shrink:0;padding:.7rem .3rem;
+                                       border:1.5px solid var(--border);border-radius:8px;
+                                       font-size:.85rem;background:white;cursor:pointer;
+                                       text-align:center">
+                            <option value="+970">🇵🇸 +970</option>
+                            <option value="+972">🇮🇱 +972</option>
+                        </select>
+                        <input type="tel" id="sellerPhone" required
+                               placeholder="5XXXXXXXX"
+                               maxlength="9"
+                               inputmode="numeric"
+                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,9)"
+                               style="flex:1;font-size:1.6rem;font-weight:700;
+                                      letter-spacing:.4rem;padding:.65rem 1rem;
+                                      border:1.5px solid var(--border);border-radius:8px;
+                                      font-family:monospace;direction:ltr;text-align:left;
+                                      min-width:0;box-sizing:border-box;caret-color:#2563eb"
+                               title="أدخل 9 أرقام">
+                    </div>
+                    <small style="color:#94a3b8;margin-top:.35rem;display:block;font-size:.8rem">
+                        9 أرقام — مثال: 591234567
+                    </small>
+                </div>
+                                <div id="sellerProfileError" class="form-error hidden"></div>
+                <button type="submit" class="btn btn-primary btn-full">إنشاء الملف</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT SELLER PROFILE PAGE -->
+    <div id="page-edit-seller-profile" class="page">
+        <div class="container" style="padding:2rem 1rem; max-width:600px; margin:0 auto">
+            <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+            <h1>تعديل ملف البائع</h1>
+            <p class="page-sub">يمكنك تعديل معلوماتك في أي وقت</p>
+            <form id="editSellerForm" onsubmit="handleUpdateSellerProfile(event)" class="product-form">
+                <div class="seller-avatar-upload">
+                    <div style="position:relative;display:inline-block;margin:0 auto .75rem">
+                        <div class="avatar-circle" id="editAvatarPreview">👤</div>
+                        <button type="button" id="removeEditAvatarBtn"
+                                onclick="removeEditSellerAvatar()"
+                                style="display:none;position:absolute;top:-4px;left:-4px;width:22px;height:22px;
+                                       background:#ef4444;color:white;border:none;border-radius:50%;
+                                       cursor:pointer;font-size:12px;font-weight:bold;
+                                       display:none;align-items:center;justify-content:center;
+                                       box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2"
+                                title="إزالة الصورة">✕</button>
+                    </div>
+                    <div style="display:flex;gap:.5rem;justify-content:center">
+                        <button type="button" onclick="document.getElementById('editSellerAvatar').click()"
+                                style="font-size:.85rem">📷 تغيير الصورة</button>
+                        <span style="color:#94a3b8;font-size:.8rem;align-self:center">اختياري</span>
+                    </div>
+                    <input type="file" id="editSellerAvatar" accept="image/*" style="display:none" onchange="previewEditAvatar(this)">
+                </div>
+                <div class="form-group">
+                    <label>الاسم الكامل / اسم المتجر *</label>
+                    <input type="text" id="editSellerName" required placeholder="اسمك الكامل أو اسم متجرك">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <div style="display:flex;gap:.4rem;align-items:stretch">
+                        <select id="editPhonePrefix"
+                                style="width:78px;flex-shrink:0;padding:.7rem .3rem;
+                                       border:1.5px solid var(--border);border-radius:8px;
+                                       font-size:.85rem;background:white;cursor:pointer;
+                                       text-align:center">
+                            <option value="+970">🇵🇸 +970</option>
+                            <option value="+972">🇮🇱 +972</option>
+                        </select>
+                        <input type="tel" id="editSellerPhone" required
+                               placeholder="5XXXXXXXX"
+                               maxlength="9"
+                               inputmode="numeric"
+                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,9)"
+                               style="flex:1;font-size:1.6rem;font-weight:700;
+                                      letter-spacing:.4rem;padding:.65rem 1rem;
+                                      border:1.5px solid var(--border);border-radius:8px;
+                                      font-family:monospace;direction:ltr;text-align:left;
+                                      min-width:0;box-sizing:border-box;caret-color:#2563eb"
+                               title="أدخل 9 أرقام">
+                    </div>
+                    <small style="color:#94a3b8;margin-top:.35rem;display:block;font-size:.8rem">
+                        9 أرقام — مثال: 591234567
+                    </small>
+                </div>
+                <div id="editSellerError" class="form-error hidden"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" onclick="goBack()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MY PRODUCTS PAGE -->
+    <div id="page-my-products" class="page">
+        <div class="page-header">
+            <div class="container">
+                <button class="back-btn" onclick="goBack()">&#8594; رجوع</button>
+                <h1>منتجاتي</h1>
+                <button class="btn btn-primary" onclick="showPage('add-product')">+ إضافة منتج</button>
+            </div>
+        </div>
+        <div class="container" style="padding:2rem 1rem">
+            <div class="products-grid" id="myProductsGrid"></div>
+        </div>
+    </div>
+
+</main>
+
+<!-- MODALS -->
+<div id="ratingModal" class="modal-overlay hidden">
+    <div class="modal">
+        <h3>تقييم البائع</h3>
+        <p id="ratingSellerName"></p>
+        <div class="stars-input" id="starsInput">
+            <span class="star-empty" data-star="1" onclick="setRating(1)">★</span>
+            <span class="star-empty" data-star="2" onclick="setRating(2)">★</span>
+            <span class="star-empty" data-star="3" onclick="setRating(3)">★</span>
+            <span class="star-empty" data-star="4" onclick="setRating(4)">★</span>
+            <span class="star-empty" data-star="5" onclick="setRating(5)">★</span>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-ghost" onclick="closeModal('ratingModal')">إلغاء</button>
+            <button class="btn btn-primary" onclick="submitRating()">إرسال التقييم</button>
+        </div>
+    </div>
+</div>
+
+<div id="successToast" class="toast hidden">
+    <span id="toastMsg">✅ تمت العملية بنجاح</span>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+                    <path d="M20 55 Q40 20 60 55" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <circle cx="40" cy="30" r="9" fill="#fff"/>
+                    <path d="M33 55 L40 40 L47 55" fill="#fff"/>
+                </svg>
+                <span>Locaydo</span>
+                <p>سوق غزة المحلي الإلكتروني</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <a href="#" onclick="showPage('home')">الرئيسية</a>
+                <a href="#" onclick="showPage('categories')">الأقسام</a>
+                <a href="#" onclick="showPage('sellers')">البائعون</a>
+            </div>
+            <div class="footer-links">
+                <h4>الأقسام</h4>
+                <a href="#" onclick="showCategoryPage('ELECTRONICS')">إلكترونيات</a>
+                <a href="#" onclick="showCategoryPage('CLOTHING')">ملابس</a>
+                <a href="#" onclick="showCategoryPage('FURNITURE')">أثاث</a>
+                <a href="#" onclick="showCategoryPage('DONATIONS')">تبرعات</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Locaydo - جامعة الأزهر - غزة | مشروع التخرج</p>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

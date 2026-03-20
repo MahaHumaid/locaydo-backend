@@ -1,0 +1,24 @@
+# Maven
+target/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Environment & secrets
+application-local.properties
+*.env
+
+# Uploads (personal files)
+uploads/
+src/main/resources/static/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
